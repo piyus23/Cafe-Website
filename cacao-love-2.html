@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cacao Love by Ashrita</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #7a9b76;
+    --sage-light: #a8c4a4;
+    --sage-dark: #4e6e4b;
+    --mint-bg: #d8e9d4;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --text-dark: #2d3d2a;
+    --text-mid: #4e6e4b;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,248,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(122,155,118,0.15);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem; font-weight: 400; letter-spacing: 0.25em;
+    color: var(--sage-dark); text-transform: uppercase;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-mid); text-decoration: none; font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--sage-dark); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 80px 60px 80px 80px;
+  }
+  .hero-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--sage-light);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 6vw, 5.2rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--text-dark); margin-bottom: 12px;
+  }
+  .hero-title em { font-style: italic; color: var(--sage-dark); }
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem; font-style: italic; color: var(--sage);
+    margin-bottom: 36px; letter-spacing: 0.04em;
+  }
+  .hero-desc {
+    font-size: 0.9rem; line-height: 1.85; color: #5a6b57;
+    max-width: 420px; margin-bottom: 48px; font-weight: 300;
+  }
+  .hero-cta {
+    display: inline-block;
+    padding: 14px 40px;
+    border: 1.5px solid var(--sage);
+    color: var(--sage-dark);
+    font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase;
+    text-decoration: none; font-family: 'Jost', sans-serif;
+    transition: all 0.35s ease;
+    position: relative; overflow: hidden;
+  }
+  .hero-cta::before {
+    content: ''; position: absolute; inset: 0;
+    background: var(--sage); transform: scaleX(0); transform-origin: left;
+    transition: transform 0.35s ease; z-index: -1;
+  }
+  .hero-cta:hover { color: #fff; border-color: var(--sage); }
+  .hero-cta:hover::before { transform: scaleX(1); }
+
+  .hero-right {
+    background: var(--mint-bg);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .hero-badge {
+    width: 340px; height: 340px; border-radius: 50%;
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(8px);
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    border: 1.5px solid rgba(122,155,118,0.3);
+    animation: float 5s ease-in-out infinite;
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+  }
+  .badge-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem; font-weight: 300; color: var(--sage-dark);
+    line-height: 1; letter-spacing: 0.06em;
+  }
+  .badge-big span { color: var(--sage); }
+  .badge-line {
+    width: 60%; height: 1px; background: var(--sage-light); margin: 12px 0;
+  }
+  .badge-sub {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.2rem; color: var(--sage);
+  }
+  .badge-year {
+    font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--sage-light); margin-top: 10px;
+  }
+
+  /* deco circles */
+  .deco-circle {
+    position: absolute; border-radius: 50%;
+    border: 1px solid rgba(122,155,118,0.2);
+    pointer-events: none;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--sage-dark);
+    display: flex; justify-content: center; gap: 0;
+  }
+  .stat {
+    flex: 1; max-width: 280px;
+    padding: 36px 40px;
+    border-right: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem; font-weight: 300; color: var(--mint-bg);
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage-light); margin-top: 6px;
+  }
+
+  /* ── SECTION BASE ── */
+  section { padding: 100px 80px; }
+  .section-label {
+    font-size: 0.66rem; letter-spacing: 0.35em; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--sage-light);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 300; color: var(--text-dark); line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--sage-dark); }
+
+  /* ── MENU ── */
+  .menu-section { background: var(--warm-white); }
+  .menu-header { margin-bottom: 64px; }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+  }
+  .menu-card {
+    background: var(--mint-bg);
+    padding: 48px 40px;
+    position: relative; overflow: hidden;
+    transition: transform 0.3s ease;
+    cursor: default;
+  }
+  .menu-card:hover { transform: translateY(-4px); }
+  .menu-card::before {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0;
+    height: 3px; background: var(--sage);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .menu-card:hover::before { transform: scaleX(1); }
+  .menu-icon {
+    font-size: 2.2rem; margin-bottom: 20px; display: block;
+  }
+  .menu-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem; font-weight: 400; color: var(--text-dark);
+    margin-bottom: 12px;
+  }
+  .menu-desc {
+    font-size: 0.82rem; line-height: 1.75; color: #5a6b57; font-weight: 300;
+  }
+  .menu-tag {
+    display: inline-block; margin-top: 20px;
+    padding: 4px 14px;
+    background: rgba(122,155,118,0.18);
+    color: var(--sage-dark); border-radius: 20px;
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  .menu-card.featured {
+    background: var(--sage-dark); color: #fff;
+  }
+  .menu-card.featured .menu-name,
+  .menu-card.featured .menu-desc { color: var(--mint-bg); }
+  .menu-card.featured .menu-tag {
+    background: rgba(255,255,255,0.15); color: var(--mint-bg);
+  }
+
+  /* ── SPECIALTY ── */
+  .specialty-section {
+    background: var(--mint-bg);
+    display: flex; align-items: center; gap: 80px;
+  }
+  .specialty-visual {
+    flex: 0 0 420px; height: 480px;
+    background: var(--sage);
+    position: relative; overflow: hidden; border-radius: 4px;
+  }
+  .specialty-visual-inner {
+    position: absolute; inset: 20px;
+    border: 1px solid rgba(255,255,255,0.3);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 12px;
+  }
+  .specialty-glyph {
+    font-size: 5rem; opacity: 0.6;
+  }
+  .specialty-visual-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.1rem;
+    color: rgba(255,255,255,0.8);
+  }
+  .specialty-content { flex: 1; }
+  .specialty-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+  .specialty-item {
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(122,155,118,0.25);
+    display: flex; align-items: flex-start; gap: 20px;
+  }
+  .specialty-item:first-child { border-top: 1px solid rgba(122,155,118,0.25); }
+  .specialty-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem; color: var(--sage-light);
+    font-weight: 300; min-width: 40px;
+  }
+  .specialty-item-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem; color: var(--text-dark); margin-bottom: 4px;
+  }
+  .specialty-item-desc {
+    font-size: 0.8rem; color: #5a6b57; font-weight: 300; line-height: 1.6;
+  }
+
+  /* ── ABOUT ── */
+  .about-section {
+    background: var(--cream);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  .about-content .section-title { margin-bottom: 28px; }
+  .about-body {
+    font-size: 0.9rem; line-height: 1.9; color: #5a6b57;
+    font-weight: 300; margin-bottom: 32px;
+  }
+  .about-detail {
+    font-size: 0.78rem; letter-spacing: 0.05em;
+    color: var(--sage-dark); line-height: 2;
+  }
+  .about-detail strong {
+    display: inline-block; min-width: 120px;
+    font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+    font-size: 0.65rem; color: var(--sage);
+  }
+  .about-visual {
+    background: var(--mint-bg);
+    height: 500px; border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+    position: relative; overflow: hidden;
+  }
+  .about-visual-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 4.5rem; font-weight: 300;
+    color: var(--sage); opacity: 0.4;
+    line-height: 1; text-align: center;
+  }
+  .about-quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; font-size: 1.1rem;
+    color: var(--sage-dark); text-align: center;
+    padding: 0 40px; line-height: 1.7; position: relative; z-index: 1;
+  }
+
+  /* ── FIND US ── */
+  .find-section {
+    background: var(--text-dark);
+    padding: 80px;
+  }
+  .find-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start;
+  }
+  .find-section .section-label { color: var(--sage-light); }
+  .find-section .section-label::before { background: var(--sage); }
+  .find-section .section-title { color: var(--mint-bg); }
+  .find-section .section-title em { color: var(--sage-light); }
+  .address-block { margin-top: 40px; }
+  .address-item {
+    display: flex; gap: 20px;
+    padding: 24px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .address-icon { font-size: 1.1rem; margin-top: 2px; }
+  .address-label {
+    font-size: 0.62rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--sage-light); margin-bottom: 8px;
+  }
+  .address-value {
+    font-size: 0.9rem; color: var(--mint-bg);
+    font-weight: 300; line-height: 1.7;
+  }
+  .map-placeholder {
+    background: rgba(122,155,118,0.08);
+    border: 1px solid rgba(122,155,118,0.2);
+    border-radius: 4px; height: 360px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column; gap: 16px;
+  }
+  .map-placeholder-icon { font-size: 2.5rem; opacity: 0.5; }
+  .map-placeholder-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; color: var(--sage-light); font-size: 1rem;
+  }
+  .map-addr {
+    font-size: 0.75rem; color: rgba(168,196,164,0.6);
+    text-align: center; max-width: 240px; line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--sage-dark);
+    padding: 48px 80px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem; color: var(--mint-bg); letter-spacing: 0.15em;
+  }
+  .footer-logo span { font-style: italic; color: var(--sage-light); }
+  .footer-copy {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--sage-light); opacity: 0.7;
+  }
+  .footer-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic; color: var(--sage-light); opacity: 0.7;
+    font-size: 0.9rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * {
+    opacity: 0; animation: fadeUp 0.8s ease forwards;
+  }
+  .hero-eyebrow { animation-delay: 0.1s; }
+  .hero-title   { animation-delay: 0.25s; }
+  .hero-subtitle{ animation-delay: 0.38s; }
+  .hero-desc    { animation-delay: 0.48s; }
+  .hero-cta     { animation-delay: 0.58s; }
+  .hero-badge   { animation-delay: 0.3s; opacity: 0; animation: float 5s ease-in-out infinite, fadeUp 0.8s ease 0.3s forwards; }
+
+  /* responsive */
+  @media(max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 80px 24px 40px; }
+    .hero-right { min-height: 300px; }
+    section { padding: 64px 24px; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .specialty-section { flex-direction: column; }
+    .specialty-visual { flex: none; width: 100%; height: 220px; }
+    .about-section { grid-template-columns: 1fr; }
+    .about-visual { height: 260px; }
+    .find-inner { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 40px 24px; }
+    .stats-bar { flex-wrap: wrap; }
+    .stat { flex: 0 0 50%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.1); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Cacao Love</div>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#specialties">Specialties</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#find-us">Find Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Est. 2013 · Mumbai</div>
+    <h1 class="hero-title">Cacao<br><em>Love</em></h1>
+    <p class="hero-subtitle">by Ashrita</p>
+    <p class="hero-desc">
+      Handcrafted desserts baked with intention and delivered with love. From custom celebration cakes to trending seasonal treats — every bite is made to be remembered.
+    </p>
+    <a href="#menu" class="hero-cta">Explore Our Menu</a>
+  </div>
+  <div class="hero-right">
+    <div class="deco-circle" style="width:500px;height:500px;top:-100px;right:-100px;"></div>
+    <div class="deco-circle" style="width:280px;height:280px;bottom:-60px;left:-40px;"></div>
+    <div class="hero-badge">
+      <div class="badge-big">CACAO<br><span>LO<span style="font-size:2.5rem">🍫</span>E</span></div>
+      <div class="badge-line"></div>
+      <div class="badge-sub">Ashrita</div>
+      <div class="badge-year">Since 2013</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">11+</div>
+    <div class="stat-label">Years of Baking</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Made with Love</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Custom</div>
+    <div class="stat-label">Every Order</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">Mumbai</div>
+    <div class="stat-label">Home Delivery</div>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header">
+    <div class="section-label">What We Make</div>
+    <h2 class="section-title">Baked with <em>Love &amp; Craft</em></h2>
+  </div>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <span class="menu-icon">🎂</span>
+      <div class="menu-name">Custom Cakes</div>
+      <p class="menu-desc">Celebration cakes designed to your story — birthdays, anniversaries, milestones — sculpted and decorated by hand.</p>
+      <span class="menu-tag">Signature</span>
+    </div>
+    <div class="menu-card featured">
+      <span class="menu-icon">🌿</span>
+      <div class="menu-name">Thandai Tres Leches</div>
+      <p class="menu-desc">A trending fusion masterpiece — the classic tres leches soaked in delicate thandai spices. Limited &amp; seasonal.</p>
+      <span class="menu-tag">Trending Now</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-icon">🧁</span>
+      <div class="menu-name">Cupcakes</div>
+      <p class="menu-desc">Fluffy, frosted, and beautifully piped. Perfect for gifting, parties, or a quiet treat-yourself moment.</p>
+      <span class="menu-tag">Bestseller</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-icon">🍫</span>
+      <div class="menu-name">Brownies</div>
+      <p class="menu-desc">Rich, fudgy, and deeply chocolatey. Classic brownies with seasonal twists — our most beloved everyday indulgence.</p>
+      <span class="menu-tag">Fan Favourite</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-icon">✨</span>
+      <div class="menu-name">Seasonal Specials</div>
+      <p class="menu-desc">Trending desserts reimagined with an artisan touch — always evolving with the season and your cravings.</p>
+      <span class="menu-tag">Limited Edition</span>
+    </div>
+    <div class="menu-card">
+      <span class="menu-icon">🎁</span>
+      <div class="menu-name">Dessert Hampers</div>
+      <p class="menu-desc">Curated gift boxes of our finest creations — the perfect present for every occasion, delivered to your door.</p>
+      <span class="menu-tag">Gift Ready</span>
+    </div>
+  </div>
+</section>
+
+<!-- SPECIALTY -->
+<section class="specialty-section" id="specialties">
+  <div class="specialty-visual">
+    <div class="specialty-visual-inner">
+      <div class="specialty-glyph">🍰</div>
+      <div class="specialty-visual-label">Artisan Creations</div>
+    </div>
+  </div>
+  <div class="specialty-content">
+    <div class="section-label">Why Cacao Love</div>
+    <h2 class="section-title">Crafted with <em>Intention</em></h2>
+    <div class="specialty-list">
+      <div class="specialty-item">
+        <div class="specialty-num">01</div>
+        <div>
+          <div class="specialty-item-name">Every Cake Tells a Story</div>
+          <p class="specialty-item-desc">Custom designs shaped around your vision — from theme to flavor to the last petal of fondant.</p>
+        </div>
+      </div>
+      <div class="specialty-item">
+        <div class="specialty-num">02</div>
+        <div>
+          <div class="specialty-item-name">Trending Flavors, Timeless Craft</div>
+          <p class="specialty-item-desc">We blend viral dessert trends with classical baking technique — Thandai Tres Leches is just the beginning.</p>
+        </div>
+      </div>
+      <div class="specialty-item">
+        <div class="specialty-num">03</div>
+        <div>
+          <div class="specialty-item-name">Premium Delivery Across Mumbai</div>
+          <p class="specialty-item-desc">Freshly baked and carefully packaged, delivered safely to your doorstep across the city.</p>
+        </div>
+      </div>
+      <div class="specialty-item">
+        <div class="specialty-num">04</div>
+        <div>
+          <div class="specialty-item-name">Over a Decade of Baking Love</div>
+          <p class="specialty-item-desc">Since 2013, Ashrita has been turning ingredients into memories — one dessert at a time.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about-section" id="about">
+  <div class="about-content">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">A Labour of <em>Pure Love</em></h2>
+    <p class="about-body">
+      Cacao Love began in 2013 as a heartfelt project by Ashrita — a home baker in Kandivali, Mumbai with a gift for turning simple ingredients into extraordinary experiences. What started as cakes for friends and family grew into one of Mumbai's most beloved boutique bakeries, known for its impeccable quality and deeply personal touch.
+    </p>
+    <p class="about-body">
+      Operating from her home kitchen in the heart of Kandivali East, Ashrita crafts every order herself — with no compromise on ingredients, creativity, or care. Each dessert is a reflection of the occasion it's made for.
+    </p>
+    <div class="about-detail">
+      <div><strong>Founded</strong> 2013</div>
+      <div><strong>Location</strong> Kandivali East, Mumbai</div>
+      <div><strong>Speciality</strong> Custom Cakes &amp; Artisan Desserts</div>
+      <div><strong>Order Type</strong> Pre-order &amp; Home Delivery</div>
+    </div>
+  </div>
+  <div class="about-visual">
+    <div class="about-visual-text">CACAO<br>LOVE</div>
+    <p class="about-quote">"Baking is love made edible — every crumb carries a little piece of the heart that made it."</p>
+  </div>
+</section>
+
+<!-- FIND US -->
+<section class="find-section" id="find-us">
+  <div class="find-inner">
+    <div>
+      <div class="section-label">Visit or Order</div>
+      <h2 class="section-title">Find <em>Cacao Love</em></h2>
+      <div class="address-block">
+        <div class="address-item">
+          <div class="address-icon">📍</div>
+          <div>
+            <div class="address-label">Address</div>
+            <div class="address-value">A-12, Sierra Tower CHS Ltd,<br>Akurli Road, Near Lokhandwala Circle,<br>Kandivali East, Mumbai</div>
+          </div>
+        </div>
+        <div class="address-item">
+          <div class="address-icon">🕐</div>
+          <div>
+            <div class="address-label">Order Lead Time</div>
+            <div class="address-value">Custom orders: 2–3 days in advance<br>Standard items: 1 day in advance</div>
+          </div>
+        </div>
+        <div class="address-item">
+          <div class="address-icon">🚚</div>
+          <div>
+            <div class="address-label">Delivery</div>
+            <div class="address-value">Home delivery available across Mumbai<br>Pick-up welcome by appointment</div>
+          </div>
+        </div>
+        <div class="address-item">
+          <div class="address-icon">📱</div>
+          <div>
+            <div class="address-label">Orders via</div>
+            <div class="address-value">Instagram &amp; WhatsApp<br>@cacaolovebakery</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="map-placeholder">
+      <div class="map-placeholder-icon">🗺️</div>
+      <div class="map-placeholder-text">Kandivali East, Mumbai</div>
+      <div class="map-addr">A-12, Sierra Tower CHS Ltd, Akurli Road, Near Lokhandwala Circle</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Cacao Love · <span>by Ashrita</span></div>
+  <div class="footer-tagline">Est. 2013 · Kandivali, Mumbai</div>
+  <div class="footer-copy">© 2025 Cacao Love. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
